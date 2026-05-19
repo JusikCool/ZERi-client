@@ -5,7 +5,7 @@ import type { TabKey } from "./BottomTabBar";
 
 function getActiveTab(pathname: string): TabKey {
   if (pathname.startsWith("/search")) return "search";
-  if (pathname.startsWith("/record")) return "record";
+  if (pathname.startsWith("/watchlist")) return "record";
   if (pathname.startsWith("/my")) return "my";
   return "home";
 }
