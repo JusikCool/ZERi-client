@@ -42,22 +42,17 @@ export const mockMyData: MyData = {
   },
   menuItems: [
     {
+      id: "account",
+      label: "계정 설정",
+      description: "이름 및 비밀번호를 변경해요",
+      iconLabel: "계정",
+      href: "/my/settings",
+    },
+    {
       id: "notifications",
       label: "알림 설정",
       description: "위험 신호 알림 기준을 바꿀 수 있어요",
       iconLabel: "알림",
-    },
-    {
-      id: "watchlist",
-      label: "관심 종목 관리",
-      description: "추적할 종목을 추가하거나 삭제해요",
-      iconLabel: "관심",
-    },
-    {
-      id: "reports",
-      label: "리스크 리포트 기록",
-      description: "이전에 확인한 리포트를 다시 볼 수 있어요",
-      iconLabel: "기록",
     },
     {
       id: "support",

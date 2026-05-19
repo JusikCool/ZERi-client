@@ -9,8 +9,7 @@ export type FanChartPeriod = "D" | "W" | "M";
 
 export type FanChartData = {
   allHistory: ChartPoint[];
-  historicalQ05: ChartPoint[];
-  q05Prices: ChartPoint[];
+  q15Prices?: ChartPoint[];
   worstCasePercent: number;
 };
 
@@ -67,9 +66,7 @@ export type StockDetailData = {
   riskSummary: {
     label: string;
     grade: RiskGrade;
-    horizonLabel: string;
     downsidePercent: number;
-    description: string;
   };
   recommendation: {
     label: string;
@@ -79,8 +76,6 @@ export type StockDetailData = {
   downsideRange: DownsideRange;
   fanChart: FanChartData;
   reasonLink: {
-    title: string;
-    description: string;
     href: string;
   };
 };
