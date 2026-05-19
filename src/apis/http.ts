@@ -69,7 +69,6 @@ http.interceptors.response.use(
       return Promise.reject(parseApiError(data, status));
     }
 
-    // Queue concurrent 401s while a refresh is already in-flight
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
         refreshSubscribers.push((token) => {

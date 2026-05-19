@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../stores/authStore";
 import { usePatchMe } from "../../hooks/my/usePatchMe";
+import { useDeleteMe } from "../../hooks/my/useDeleteMe";
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -18,10 +19,12 @@ function ProfileSettingsPage() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const { updateName, updatePassword, loadingName, loadingPassword } = usePatchMe();
+  const { deleteAccount, loading: loadingDelete } = useDeleteMe();
 
   const [name, setName] = useState(user?.name ?? "");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   async function handleNameSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -57,7 +60,6 @@ function ProfileSettingsPage() {
         animate="visible"
         variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
       >
-        {/* 이름 변경 */}
         <motion.section
           variants={sectionVariants}
           className="overflow-hidden rounded-[20px] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.03)]"
@@ -86,7 +88,6 @@ function ProfileSettingsPage() {
           </form>
         </motion.section>
 
-        {/* 비밀번호 변경 */}
         <motion.section
           variants={sectionVariants}
           className="overflow-hidden rounded-[20px] bg-white shadow-[0_8px_24px_rgba(15,23,42,0.03)]"
@@ -123,6 +124,44 @@ function ProfileSettingsPage() {
               </button>
             </div>
           </form>
+        </motion.section>
+
+        <motion.section variants={sectionVariants} className="pt-2">
+          {confirmDelete ? (
+            <div className="overflow-hidden rounded-[20px] bg-rose-50 shadow-[0_8px_24px_rgba(15,23,42,0.03)]">
+              <div className="px-5 py-4">
+                <p className="text-[14px] font-semibold text-rose-600">정말 탈퇴하시겠어요?</p>
+                <p className="mt-1 text-[12px] text-rose-400">
+                  계정과 모든 데이터가 삭제되며 복구할 수 없어요.
+                </p>
+              </div>
+              <div className="flex gap-2 border-t border-rose-100 px-5 py-3.5">
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(false)}
+                  className="flex-1 rounded-xl bg-white py-3 text-[14px] font-semibold text-slate-600 transition active:bg-slate-50"
+                >
+                  취소
+                </button>
+                <button
+                  type="button"
+                  onClick={deleteAccount}
+                  disabled={loadingDelete}
+                  className="flex-1 rounded-xl bg-rose-500 py-3 text-[14px] font-semibold text-white transition active:bg-rose-600 disabled:opacity-40"
+                >
+                  {loadingDelete ? "처리 중..." : "탈퇴하기"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(true)}
+              className="w-full py-2 text-[13px] text-slate-400 underline-offset-2 transition hover:text-rose-400"
+            >
+              회원 탈퇴
+            </button>
+          )}
         </motion.section>
       </motion.div>
     </div>
