@@ -18,6 +18,7 @@ export const ENDPOINTS = {
     spotlight: "/v1/risk/spotlight",
     verdict: (ticker: string) => `/v1/risk/${ticker}`,
     path: (ticker: string) => `/v1/risk/${ticker}/path`,
+    predictions: (ticker: string) => `/v1/risk/${ticker}/predictions`,
     attention: (ticker: string) => `/v1/risk/${ticker}/attention`,
   },
   tickers: {
@@ -26,6 +27,7 @@ export const ENDPOINTS = {
   },
   prices: {
     latest: (target: string) => `/v1/prices/${target}`,
+    history: (ticker: string) => `/v1/prices/${ticker}/history`,
   },
   macro: {
     series: (code: string) => `/v1/macro/${code}`,

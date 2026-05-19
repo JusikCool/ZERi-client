@@ -132,6 +132,34 @@ export type PricesResponse = {
   items: LatestPriceItem[];
 };
 
+export type HistoricalPriceItem = {
+  trade_date: string;
+  close: number;
+};
+
+export type PriceHistoryData = {
+  ticker: string;
+  days: number;
+  items: HistoricalPriceItem[];
+};
+
+export type PredictionHistoryItem = {
+  base_date: string;
+  horizon_days: number;
+  q05_path: number[];
+  q15_path: number[];
+  quantile_paths?: Record<string, number[]> | null;
+  worst_case_pct?: number | null;
+  model_name: string;
+  model_version: string;
+};
+
+export type PredictionHistoryData = {
+  ticker: string;
+  count: number;
+  items: PredictionHistoryItem[];
+};
+
 export type RiskXaiFeature = {
   feature: string;
   weight: number;

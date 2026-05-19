@@ -2,6 +2,8 @@ import { ENDPOINTS } from "../endpoints";
 import http from "../http";
 import type {
   ApiResponse,
+  PredictionHistoryData,
+  PredictionHistoryItem,
   RiskAttentionData,
   RiskPathData,
   RiskVerdictData,
@@ -32,4 +34,17 @@ export async function getRiskPath(ticker: string): Promise<RiskPathData> {
 export async function getRiskAttention(ticker: string): Promise<RiskAttentionData> {
   const res = await http.get<ApiResponse<RiskAttentionData>>(ENDPOINTS.risk.attention(ticker));
   return res.data.data;
+}
+
+export async function getRiskPredictions(
+  ticker: string,
+  limit = 100,
+): Promise<PredictionHistoryItem[]> {
+  const res = await http.get<ApiResponse<PredictionHistoryData>>(
+    ENDPOINTS.risk.predictions(ticker),
+    {
+      params: { limit },
+    },
+  );
+  return res.data.data.items;
 }

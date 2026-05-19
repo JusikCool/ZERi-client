@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRiskPath, getRiskVerdict } from "../../apis/modules/riskApi";
-import { getPrices } from "../../apis/modules/pricesApi";
+import { getPriceHistory } from "../../apis/modules/pricesApi";
 import { ApiClientError } from "../../apis/error";
 import { parseDecimal } from "../../apis/utils";
 import type { ChartPoint, FanChartData, RiskGrade } from "../../types/stock";
@@ -44,36 +44,33 @@ export function useStockDetail(ticker: string) {
       setLoading(true);
       setError(null);
       try {
-        const [verdict, path, priceItems] = await Promise.all([
+        const [verdict, path, priceHistoryItems] = await Promise.all([
           getRiskVerdict(ticker, true),
           getRiskPath(ticker),
-          getPrices(ticker),
+          getPriceHistory(ticker, 365),
         ]);
 
         const downsidePercent = (parseDecimal(verdict.grade.worst_case_pct) ?? 0) * 100;
-        const grade = GRADE_MAP[verdict.grade.value];
+        const grade = GRADE_MAP[verdict.grade.value as RiskGradeValue];
 
-        // 실제 종가 히스토리 (날짜 오름차순 정렬)
-        const sorted = [...priceItems].sort((a, b) => a.trade_date.localeCompare(b.trade_date));
-        const allHistory: ChartPoint[] = sorted.map((p) => ({
+        // 실제 종가 히스토리 (API가 오래된→최근 순 반환)
+        const allHistory: ChartPoint[] = priceHistoryItems.map((p) => ({
           time: dateToSec(p.trade_date),
           value: p.close,
         }));
 
         const baseSec = dateToSec(path.base_date);
+        const priceMap = new Map(priceHistoryItems.map((p) => [p.trade_date, p.close]));
         const currentPrice =
-          sorted.length > 0
-            ? sorted[sorted.length - 1].close
-            : (parseDecimal(verdict.current_price) ?? 0);
+          priceMap.get(path.base_date) ??
+          (priceHistoryItems.length > 0
+            ? priceHistoryItems[priceHistoryItems.length - 1].close
+            : (parseDecimal(verdict.current_price) ?? 0));
 
-        // q05_path / q15_path 는 base_date 기준 수익률(rate) → 절대가격으로 변환
-        const q05Prices = ratePathToPrices(path.q05_path, currentPrice, baseSec);
         const q15Prices = ratePathToPrices(path.q15_path, currentPrice, baseSec);
 
         const fanChart: FanChartData = {
           allHistory,
-          historicalQ05: [],
-          q05Prices,
           q15Prices,
           worstCasePercent: downsidePercent,
         };

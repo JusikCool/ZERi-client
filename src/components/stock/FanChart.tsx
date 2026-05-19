@@ -1,6 +1,5 @@
 import {
   AreaSeries,
-  BaselineSeries,
   ColorType,
   CrosshairMode,
   LineSeries,
@@ -38,11 +37,8 @@ function FanChart({ data }: FanChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const histSeriesRef = useRef<ISeriesApi<"Area"> | null>(null);
-  const histQ05SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
-  const fanSeriesRef = useRef<ISeriesApi<"Baseline"> | null>(null);
   const q15SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const [period, setPeriod] = useState<FanChartPeriod>("D");
-  const [showHistQ05, setShowHistQ05] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -121,21 +117,6 @@ function FanChart({ data }: FanChartProps) {
     });
     histSeriesRef.current = histSeries;
 
-    // 과거 Q05 예측 (인디고 점선, 토글)
-    const histQ05Series = chart.addSeries(LineSeries, {
-      color: "#818cf8",
-      lineWidth: 1,
-      lineStyle: LineStyle.Dashed,
-      visible: false,
-      lastValueVisible: false,
-      priceLineVisible: false,
-      crosshairMarkerVisible: true,
-      crosshairMarkerRadius: 3,
-      crosshairMarkerBorderColor: "#818cf8",
-      crosshairMarkerBackgroundColor: "#818cf8",
-    });
-    histQ05SeriesRef.current = histQ05Series;
-
     // Q0.15 미래 예측 (앰버 점선)
     const q15Series = chart.addSeries(LineSeries, {
       color: "#f59e0b",
@@ -148,37 +129,10 @@ function FanChart({ data }: FanChartProps) {
       crosshairMarkerBorderColor: "#f59e0b",
       crosshairMarkerBackgroundColor: "#f59e0b",
     });
-    if (data.q15Prices && data.q15Prices.length > 1) {
-      q15Series.setData(
-        data.q15Prices.slice(1).map((p) => ({ time: toTime(p.time), value: p.value })),
-      );
+    if (data.q15Prices && data.q15Prices.length > 0) {
+      q15Series.setData(data.q15Prices.map((p) => ({ time: toTime(p.time), value: p.value })));
     }
     q15SeriesRef.current = q15Series;
-
-    // Q0.05 미래 예측 (회색 기준선)
-    const baselinePrice =
-      data.allHistory.length > 0
-        ? data.allHistory[data.allHistory.length - 1].value
-        : (data.q05Prices[0]?.value ?? 0);
-    const fanSeries = chart.addSeries(BaselineSeries, {
-      baseValue: { type: "price", price: baselinePrice },
-      topLineColor: "transparent",
-      topFillColor1: "transparent",
-      topFillColor2: "transparent",
-      bottomLineColor: "rgb(156,163,175)",
-      bottomFillColor1: "rgba(209,213,219,0.45)",
-      bottomFillColor2: "rgba(209,213,219,0.05)",
-      lineWidth: 1,
-      lineStyle: LineStyle.Dashed,
-      lastValueVisible: false,
-      priceLineVisible: false,
-      crosshairMarkerVisible: true,
-      crosshairMarkerRadius: 3,
-      crosshairMarkerBorderColor: "rgb(156,163,175)",
-      crosshairMarkerBackgroundColor: "rgb(156,163,175)",
-    });
-    fanSeries.setData(data.q05Prices.map((p) => ({ time: toTime(p.time), value: p.value })));
-    fanSeriesRef.current = fanSeries;
 
     const handleResize = () => {
       if (containerRef.current) {
@@ -192,38 +146,21 @@ function FanChart({ data }: FanChartProps) {
       chart.remove();
       chartRef.current = null;
       histSeriesRef.current = null;
-      histQ05SeriesRef.current = null;
-      fanSeriesRef.current = null;
       q15SeriesRef.current = null;
     };
   }, [data]);
 
   useEffect(() => {
     const series = histSeriesRef.current;
-    const q05Series = histQ05SeriesRef.current;
     const chart = chartRef.current;
-    if (!series || !q05Series || !chart) return;
+    if (!series || !chart) return;
 
     const count = PERIOD_SLICE[period];
     series.setData(
       data.allHistory.slice(-count).map((p) => ({ time: toTime(p.time), value: p.value })),
     );
-    const histSlice = data.historicalQ05
-      .slice(-count)
-      .map((p) => ({ time: toTime(p.time), value: p.value }));
-    const futureSlice = data.q05Prices
-      .slice(1)
-      .map((p) => ({ time: toTime(p.time), value: p.value }));
-    q05Series.setData([...histSlice, ...futureSlice]);
     chart.timeScale().fitContent();
   }, [period, data]);
-
-  useEffect(() => {
-    histQ05SeriesRef.current?.applyOptions({ visible: showHistQ05 });
-    fanSeriesRef.current?.applyOptions({
-      bottomLineColor: showHistQ05 ? "transparent" : "rgb(156,163,175)",
-    });
-  }, [showHistQ05]);
 
   return (
     <Card className="rounded-[20px] p-4">
@@ -250,24 +187,12 @@ function FanChart({ data }: FanChartProps) {
               <div className="h-0.5 w-3 rounded-full bg-red-500" />
               <span className="text-[10px] text-slate-400">종가</span>
             </div>
-            <div className="flex items-center gap-1">
-              <div className="h-0.5 w-3 border-t-2 border-dashed border-slate-400" />
-              <span className="text-[10px] text-slate-400">Q0.05</span>
-            </div>
             {data.q15Prices && data.q15Prices.length > 0 && (
               <div className="flex items-center gap-1">
                 <div className="h-0.5 w-3 border-t-2 border-dashed border-amber-400" />
                 <span className="text-[10px] text-amber-500">Q0.15</span>
               </div>
             )}
-            <button
-              type="button"
-              onClick={() => setShowHistQ05((v) => !v)}
-              className={`flex items-center gap-1 transition-opacity ${showHistQ05 ? "opacity-100" : "opacity-40"}`}
-            >
-              <div className="h-0.5 w-3 border-t-2 border-dashed border-indigo-400" />
-              <span className="text-[10px] font-medium text-indigo-400">과거 예측</span>
-            </button>
           </div>
         </div>
       </div>
