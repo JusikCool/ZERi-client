@@ -10,6 +10,7 @@ import SignupPage from "./pages/auth/SignupPage";
 import HomePage from "./pages/home";
 import MyPage from "./pages/my";
 import SearchPage from "./pages/search";
+import WatchlistPage from "./pages/watchlist";
 import StockDetailPage from "./pages/stocks/StockDetailPage";
 import StockWhyPage from "./pages/stocks/StockWhyPage";
 
@@ -45,6 +46,7 @@ function App() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/search" element={<SearchPage />} />
+            <Route path="/watchlist" element={<WatchlistPage />} />
             <Route path="/my" element={<MyPage />} />
             <Route path="/stocks/:symbol" element={<StockDetailPage />} />
             <Route path="/stocks/:symbol/why" element={<StockWhyPage />} />
