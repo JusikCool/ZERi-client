@@ -1,4 +1,4 @@
-import { Home, Search, AlignJustify, User } from "lucide-react";
+import { Home, Search, Star, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -20,14 +20,14 @@ type BottomTabBarProps = {
 const defaultItems: TabItem[] = [
   { key: "home", label: "홈", href: "/" },
   { key: "search", label: "검색", href: "/search" },
-  { key: "record", label: "기록", href: "/record" },
+  { key: "record", label: "관심", href: "/watchlist" },
   { key: "my", label: "마이", href: "/my" },
 ];
 
 const tabIconMap: Record<TabKey, LucideIcon> = {
   home: Home,
   search: Search,
-  record: AlignJustify,
+  record: Star,
   my: User,
 };
 
