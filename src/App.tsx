@@ -13,6 +13,7 @@ import SearchPage from "./pages/search";
 import WatchlistPage from "./pages/watchlist";
 import StockDetailPage from "./pages/stocks/StockDetailPage";
 import StockWhyPage from "./pages/stocks/StockWhyPage";
+import ProfileSettingsPage from "./pages/my/ProfileSettingsPage";
 
 function App() {
   const navigate = useNavigate();
@@ -50,6 +51,7 @@ function App() {
             <Route path="/my" element={<MyPage />} />
             <Route path="/stocks/:symbol" element={<StockDetailPage />} />
             <Route path="/stocks/:symbol/why" element={<StockWhyPage />} />
+            <Route path="/my/settings" element={<ProfileSettingsPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

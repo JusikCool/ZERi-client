@@ -25,6 +25,19 @@ export async function removeFromWatchlist(ticker: string): Promise<void> {
   await http.delete(ENDPOINTS.me.watchlistItem(ticker));
 }
 
+export async function patchMe(payload: {
+  name?: string;
+  current_password?: string;
+  new_password?: string;
+}): Promise<UserPublic> {
+  const res = await http.patch<ApiResponse<{ user: UserPublic }>>(ENDPOINTS.me.profile, payload);
+  return res.data.data.user;
+}
+
+export async function deleteMe(): Promise<void> {
+  await http.delete(ENDPOINTS.me.profile);
+}
+
 export async function getHistoryStats(): Promise<HistoryStats> {
   const res = await http.get<ApiResponse<HistoryStats>>(ENDPOINTS.me.historyStats);
   return res.data.data;
