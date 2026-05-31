@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useNavigate, useParams } from "react-router-dom";
 import { useStockDetail } from "../../hooks/stock/useStockDetail";
 import FanChart from "../../components/stock/FanChart";
+import NarrativeCard from "../../components/stock/NarrativeCard";
 import ReasonLinkCard from "../../components/stock/ReasonLinkCard";
 import RiskSummaryCard from "../../components/stock/RiskSummaryCard";
 import StockDetailHeader from "../../components/stock/StockDetailHeader";
@@ -56,6 +57,13 @@ function StockDetailPage() {
               summary={{ label: "위험", grade: data.grade, downsidePercent: data.downsidePercent }}
             />,
             <FanChart key="chart" data={data.fanChart} />,
+            <NarrativeCard
+              key="narrative"
+              detailedNarrative={data.detailedNarrative}
+              detailedNarrativeBaseDate={data.detailedNarrativeBaseDate}
+              summaryNarrative={data.summaryNarrative}
+              asOf={data.asOf}
+            />,
             <ReasonLinkCard key="reason" href={`/stocks/${ticker}/why`} />,
           ].map((child, i) => (
             <motion.div
