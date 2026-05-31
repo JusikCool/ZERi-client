@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { useHome } from "../../hooks/home/useHome";
 import HomeGreetingSection from "../../components/home/HomeGreetingSection";
 import TodayRiskSection from "../../components/home/TodayRiskSection";
 import WatchlistSection from "../../components/home/WatchlistSection";
 
 function HomePage() {
+  const navigate = useNavigate();
   const { avatarChar, spotlight, watchlist, loading, error } = useHome();
 
   return (
@@ -15,7 +17,8 @@ function HomePage() {
         <button
           type="button"
           aria-label="프로필"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600"
+          onClick={() => navigate("/my")}
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-slate-600 transition-colors active:bg-slate-300"
         >
           {avatarChar}
         </button>

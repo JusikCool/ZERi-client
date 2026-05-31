@@ -32,6 +32,10 @@ type StockDetailState = {
   grade: RiskGrade;
   downsidePercent: number;
   fanChart: FanChartData;
+  asOf: string;
+  detailedNarrative: string | null;
+  detailedNarrativeBaseDate: string | null;
+  summaryNarrative: string | null;
 };
 
 export function useStockDetail(ticker: string) {
@@ -80,6 +84,10 @@ export function useStockDetail(ticker: string) {
           grade,
           downsidePercent,
           fanChart,
+          asOf: verdict.as_of,
+          detailedNarrative: verdict.detailed_narrative ?? null,
+          detailedNarrativeBaseDate: verdict.detailed_narrative_base_date ?? null,
+          summaryNarrative: verdict.summary_narrative ?? null,
         });
       } catch (err) {
         setError(err instanceof ApiClientError ? err.message : "데이터를 불러오지 못했어요.");

@@ -88,6 +88,8 @@ export type RiskVerdictData = {
   as_of: string;
   grade: RiskVerdictGradeSection;
   summary_narrative?: string | null;
+  detailed_narrative?: string | null;
+  detailed_narrative_base_date?: string | null;
   analysis_id?: number | null;
 };
 
