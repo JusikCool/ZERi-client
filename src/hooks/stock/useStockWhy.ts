@@ -41,7 +41,8 @@ export function useStockWhy(ticker: string) {
           percent: totalWeight > 0 ? Math.round((Math.abs(f.weight) / totalWeight) * 100) : 0,
         }));
 
-        const narrative = verdict.summary_narrative ?? "분석 요약 정보가 없습니다.";
+        const narrative =
+          verdict.detailed_narrative ?? verdict.summary_narrative ?? "분석 요약 정보가 없습니다.";
 
         setData({
           title: `${ticker} ${verdict.company_name_kr ?? ""}`.trim(),
