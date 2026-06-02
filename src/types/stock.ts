@@ -9,7 +9,7 @@ export type FanChartPeriod = "D" | "W" | "M";
 
 export type FanChartData = {
   allHistory: ChartPoint[];
-  q15Prices?: ChartPoint[];
+  q10Prices?: ChartPoint[];
   worstCasePercent: number;
 };
 

@@ -37,7 +37,7 @@ function FanChart({ data }: FanChartProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const histSeriesRef = useRef<ISeriesApi<"Area"> | null>(null);
-  const q15SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
+  const q10SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const [period, setPeriod] = useState<FanChartPeriod>("D");
 
   useEffect(() => {
@@ -102,7 +102,6 @@ function FanChart({ data }: FanChartProps) {
 
     chartRef.current = chart;
 
-    // 실제 종가 (빨간 영역)
     const histSeries = chart.addSeries(AreaSeries, {
       lineColor: "#ef4444",
       topColor: "rgba(239,68,68,0.18)",
@@ -117,7 +116,6 @@ function FanChart({ data }: FanChartProps) {
     });
     histSeriesRef.current = histSeries;
 
-    // Q0.15 미래 예측 (앰버 점선)
     const q15Series = chart.addSeries(LineSeries, {
       color: "#f59e0b",
       lineWidth: 1,
@@ -129,10 +127,10 @@ function FanChart({ data }: FanChartProps) {
       crosshairMarkerBorderColor: "#f59e0b",
       crosshairMarkerBackgroundColor: "#f59e0b",
     });
-    if (data.q15Prices && data.q15Prices.length > 0) {
-      q15Series.setData(data.q15Prices.map((p) => ({ time: toTime(p.time), value: p.value })));
+    if (data.q10Prices && data.q10Prices.length > 0) {
+      q15Series.setData(data.q10Prices.map((p) => ({ time: toTime(p.time), value: p.value })));
     }
-    q15SeriesRef.current = q15Series;
+    q10SeriesRef.current = q15Series;
 
     const handleResize = () => {
       if (containerRef.current) {
@@ -146,7 +144,7 @@ function FanChart({ data }: FanChartProps) {
       chart.remove();
       chartRef.current = null;
       histSeriesRef.current = null;
-      q15SeriesRef.current = null;
+      q10SeriesRef.current = null;
     };
   }, [data]);
 
@@ -187,10 +185,10 @@ function FanChart({ data }: FanChartProps) {
               <div className="h-0.5 w-3 rounded-full bg-red-500" />
               <span className="text-[10px] text-slate-400">종가</span>
             </div>
-            {data.q15Prices && data.q15Prices.length > 0 && (
+            {data.q10Prices && data.q10Prices.length > 0 && (
               <div className="flex items-center gap-1">
                 <div className="h-0.5 w-3 border-t-2 border-dashed border-amber-400" />
-                <span className="text-[10px] text-amber-500">Q0.15</span>
+                <span className="text-[10px] text-amber-500">Q0.10</span>
               </div>
             )}
           </div>
