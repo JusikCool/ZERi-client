@@ -177,6 +177,13 @@ export type RiskPathData = {
   q15_path: number[];
 };
 
+export type RiskQuantilePathData = {
+  ticker: string;
+  base_date: string;
+  horizon_days: number;
+  path: number[];
+};
+
 export type RiskAttentionData = {
   ticker: string;
   base_date: string;
