@@ -6,6 +6,7 @@ import type {
   PredictionHistoryItem,
   RiskAttentionData,
   RiskPathData,
+  RiskQuantilePathData,
   RiskVerdictData,
   SpotlightResponse,
 } from "../types";
@@ -28,6 +29,11 @@ export async function getRiskVerdict(ticker: string, record = false): Promise<Ri
 
 export async function getRiskPath(ticker: string): Promise<RiskPathData> {
   const res = await http.get<ApiResponse<RiskPathData>>(ENDPOINTS.risk.path(ticker));
+  return res.data.data;
+}
+
+export async function getRiskPathQ10(ticker: string): Promise<RiskQuantilePathData> {
+  const res = await http.get<ApiResponse<RiskQuantilePathData>>(ENDPOINTS.risk.pathQ10(ticker));
   return res.data.data;
 }
 

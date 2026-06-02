@@ -18,6 +18,7 @@ export const ENDPOINTS = {
     spotlight: "/v1/risk/spotlight",
     verdict: (ticker: string) => `/v1/risk/${ticker}`,
     path: (ticker: string) => `/v1/risk/${ticker}/path`,
+    pathQ10: (ticker: string) => `/v1/risk/${ticker}/path/q10`,
     predictions: (ticker: string) => `/v1/risk/${ticker}/predictions`,
     attention: (ticker: string) => `/v1/risk/${ticker}/attention`,
   },

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getRiskPath, getRiskVerdict } from "../../apis/modules/riskApi";
+import { getRiskPathQ10, getRiskVerdict } from "../../apis/modules/riskApi";
 import { getPriceHistory } from "../../apis/modules/pricesApi";
 import { ApiClientError } from "../../apis/error";
 import { parseDecimal } from "../../apis/utils";
@@ -50,14 +50,13 @@ export function useStockDetail(ticker: string) {
       try {
         const [verdict, path, priceHistoryItems] = await Promise.all([
           getRiskVerdict(ticker, true),
-          getRiskPath(ticker),
+          getRiskPathQ10(ticker),
           getPriceHistory(ticker, 365),
         ]);
 
         const downsidePercent = (parseDecimal(verdict.grade.worst_case_pct) ?? 0) * 100;
         const grade = GRADE_MAP[verdict.grade.value as RiskGradeValue];
 
-        // 실제 종가 히스토리 (API가 오래된→최근 순 반환)
         const allHistory: ChartPoint[] = priceHistoryItems.map((p) => ({
           time: dateToSec(p.trade_date),
           value: p.close,
@@ -71,11 +70,11 @@ export function useStockDetail(ticker: string) {
             ? priceHistoryItems[priceHistoryItems.length - 1].close
             : (parseDecimal(verdict.current_price) ?? 0));
 
-        const q15Prices = ratePathToPrices(path.q15_path, currentPrice, baseSec);
+        const q10Prices = ratePathToPrices(path.path, currentPrice, baseSec);
 
         const fanChart: FanChartData = {
           allHistory,
-          q15Prices,
+          q10Prices,
           worstCasePercent: downsidePercent,
         };
 
