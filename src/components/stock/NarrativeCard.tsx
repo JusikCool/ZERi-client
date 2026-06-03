@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import { stripNarrativeSectionHeaders } from "../../utils/narrative";
 
 type NarrativeCardProps = {
   detailedNarrative: string | null;
@@ -15,9 +16,10 @@ function NarrativeCard({
 }: NarrativeCardProps) {
   const isDetailed = !!detailedNarrative;
   const text = detailedNarrative ?? summaryNarrative;
+  const paragraphs = text ? stripNarrativeSectionHeaders(text) : [];
   const isStale = isDetailed && detailedNarrativeBaseDate !== asOf;
 
-  if (!text) return null;
+  if (paragraphs.length === 0) return null;
 
   return (
     <div className="rounded-[20px] bg-white px-5 py-4 shadow-[0_8px_24px_rgba(15,23,42,0.03)]">
@@ -32,7 +34,11 @@ function NarrativeCard({
           </span>
         )}
       </div>
-      <p className="text-[14px] leading-relaxed text-slate-700">{text}</p>
+      <div className="space-y-3 text-[14px] leading-relaxed text-slate-700">
+        {paragraphs.map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
     </div>
   );
 }

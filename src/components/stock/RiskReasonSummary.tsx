@@ -9,17 +9,17 @@ function RiskReasonSummary({ segments }: RiskReasonSummaryProps) {
   return (
     <Card className="rounded-2xl p-4">
       <p className="mb-2 text-xs font-medium text-slate-400">요약</p>
-      <p className="text-[14px] leading-[1.7] text-slate-700">
+      <div className="space-y-3 text-[14px] leading-[1.7] text-slate-700">
         {segments.map((seg, i) =>
           seg.highlight ? (
-            <strong key={i} className="font-bold text-rose-500">
-              {seg.text}
-            </strong>
+            <p key={i}>
+              <strong className="font-bold text-rose-500">{seg.text}</strong>
+            </p>
           ) : (
-            <span key={i}>{seg.text}</span>
+            <p key={i}>{seg.text}</p>
           ),
         )}
-      </p>
+      </div>
     </Card>
   );
 }
