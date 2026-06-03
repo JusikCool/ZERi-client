@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getRiskAttention, getRiskVerdict } from "../../apis/modules/riskApi";
 import { ApiClientError } from "../../apis/error";
 import type { RiskReason, RiskReasonSeverity, SummarySegment } from "../../types/risk";
+import { narrativeToSummarySegments } from "../../utils/narrative";
 
 function toSeverity(weight: number): RiskReasonSeverity {
   if (weight > 0.3) return "danger";
@@ -46,7 +47,7 @@ export function useStockWhy(ticker: string) {
 
         setData({
           title: `${ticker} ${verdict.company_name_kr ?? ""}`.trim(),
-          summary: [{ text: narrative }],
+          summary: narrativeToSummarySegments(narrative),
           reasons,
         });
       } catch (err) {
